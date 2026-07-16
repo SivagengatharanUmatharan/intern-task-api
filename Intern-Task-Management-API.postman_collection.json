@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "Intern Task Management API",
+    "description": "Postman collection for the Intern Task Management REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "internId", "value": "" },
+    { "key": "taskId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Interns",
+      "item": [
+        {
+          "name": "Create Intern",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ahmed\",\n  \"email\": \"ahmed@gmail.com\",\n  \"technology\": \"Node.js\",\n  \"status\": \"Active\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/interns", "host": ["{{baseUrl}}"], "path": ["api", "interns"] }
+          }
+        },
+        {
+          "name": "Get All Interns",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/interns", "host": ["{{baseUrl}}"], "path": ["api", "interns"] }
+          }
+        },
+        {
+          "name": "Get Intern By ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/interns/{{internId}}", "host": ["{{baseUrl}}"], "path": ["api", "interns", "{{internId}}"] }
+          }
+        },
+        {
+          "name": "Update Intern",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Completed\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/interns/{{internId}}", "host": ["{{baseUrl}}"], "path": ["api", "interns", "{{internId}}"] }
+          }
+        },
+        {
+          "name": "Delete Intern",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/interns/{{internId}}", "host": ["{{baseUrl}}"], "path": ["api", "interns", "{{internId}}"] }
+          }
+        },
+        {
+          "name": "Get Tasks By Intern",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/interns/{{internId}}/tasks", "host": ["{{baseUrl}}"], "path": ["api", "interns", "{{internId}}", "tasks"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "Create Task",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Develop Login API\",\n  \"description\": \"Create an authentication API\",\n  \"intern\": \"{{internId}}\",\n  \"priority\": \"High\",\n  \"status\": \"Pending\",\n  \"dueDate\": \"2026-08-20\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/tasks", "host": ["{{baseUrl}}"], "path": ["api", "tasks"] }
+          }
+        },
+        {
+          "name": "Get All Tasks",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/tasks", "host": ["{{baseUrl}}"], "path": ["api", "tasks"] }
+          }
+        },
+        {
+          "name": "Get Task By ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/tasks/{{taskId}}", "host": ["{{baseUrl}}"], "path": ["api", "tasks", "{{taskId}}"] }
+          }
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"In Progress\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/tasks/{{taskId}}", "host": ["{{baseUrl}}"], "path": ["api", "tasks", "{{taskId}}"] }
+          }
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/tasks/{{taskId}}", "host": ["{{baseUrl}}"], "path": ["api", "tasks", "{{taskId}}"] }
+          }
+        }
+      ]
+    }
+  ]
+}

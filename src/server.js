@@ -1,0 +1,21 @@
+require("dotenv").config();
+const app = require("./app");
+const connectDB = require("./config/database");
+
+const PORT = process.env.PORT || 5000;
+
+const startServer = async () => {
+  await connectDB();
+
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+};
+
+startServer();
+
+// Handle unexpected promise rejections gracefully
+process.on("unhandledRejection", (err) => {
+  console.error(`Unhandled Rejection: ${err.message}`);
+  process.exit(1);
+});
